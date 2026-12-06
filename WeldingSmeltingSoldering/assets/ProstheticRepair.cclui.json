@@ -1,0 +1,204 @@
+{
+  "version": 2,
+  "name": "ProstheticRepair",
+  "target": "minigame",
+  "width": 1048,
+  "height": 1048,
+  "sortingOrder": 100,
+  "closeOnEscape": true,
+  "hand": "Grasp",
+  "handIdle": "",
+  "handClick": "",
+  "backdrop": "game",
+  "elements": [
+    {
+      "id": "instructions",
+      "type": "text",
+      "pos": [ 290, 473 ],
+      "size": [ 454, 79 ],
+      "raycast": false,
+      "text": "",
+      "align": "Left"
+    },
+    {
+      "id": "uparm",
+      "type": "image",
+      "size": [ 1046, 1046 ],
+      "sprite": "embed:uparm_minigame.png",
+      "imageType": "simple",
+      "preserveAspect": true,
+      "raycast": false,
+      "template": true
+    },
+    {
+      "id": "lowarm",
+      "type": "image",
+      "size": [ 1046, 1046 ],
+      "sprite": "embed:lowarm_minigame.png",
+      "imageType": "simple",
+      "preserveAspect": true,
+      "raycast": false,
+      "template": true
+    },
+    {
+      "id": "hand",
+      "type": "image",
+      "size": [ 1046, 1046 ],
+      "sprite": "embed:hand_minigame.png",
+      "imageType": "simple",
+      "preserveAspect": true,
+      "raycast": false,
+      "template": true
+    },
+    {
+      "id": "upleg",
+      "type": "image",
+      "size": [ 1046, 1046 ],
+      "sprite": "embed:upleg_minigame.png",
+      "imageType": "simple",
+      "preserveAspect": true,
+      "raycast": false,
+      "template": true
+    },
+    {
+      "id": "lowleg",
+      "type": "image",
+      "size": [ 1046, 1046 ],
+      "sprite": "embed:lowleg_minigame.png",
+      "imageType": "simple",
+      "preserveAspect": true,
+      "raycast": false,
+      "template": true
+    },
+    {
+      "id": "foot",
+      "type": "image",
+      "size": [ 1046, 1046 ],
+      "sprite": "embed:foot_minigame.png",
+      "imageType": "simple",
+      "preserveAspect": true,
+      "raycast": false,
+      "template": true
+    },
+    {
+      "id": "prosthesisHole",
+      "type": "image",
+      "pos": [ -281, 136 ],
+      "size": [ 96, 96 ],
+      "sprite": "prosthesisHole",
+      "imageType": "simple",
+      "preserveAspect": true,
+      "template": true
+    },
+    {
+      "id": "prosthesisFill",
+      "type": "image",
+      "pos": [ 373, 344 ],
+      "size": [ 100, 100 ],
+      "color": "#888888FF",
+      "sprite": "prosthesisFill",
+      "imageType": "simple",
+      "preserveAspect": true,
+      "drag": "self",
+      "template": true
+    },
+    {
+      "id": "prosthesisFillPlaced",
+      "type": "image",
+      "pos": [ 0, 0 ],
+      "size": [ 120, 120 ],
+      "sprite": "prosthesisFill",
+      "imageType": "simple",
+      "preserveAspect": true,
+      "template": true
+    },
+    {
+      "id": "minilaserdrillgrab",
+      "type": "image",
+      "size": [ 128, 128 ],
+      "sprite": "uigradientblack",
+      "imageType": "simple",
+      "color": "#FFFFFF00",
+      "preserveAspect": true,
+      "drag": "self",
+      "template": true,
+      "children": [
+        {
+          "id": "minilaserdrillcontact",
+          "type": "image",
+          "pos": [ -340, 329 ],
+          "size": [ 170, 170 ],
+          "imageType": "simple",
+          "preserveAspect": true,
+          "raycast": false,
+          "expose": true
+        },
+        {
+          "id": "minilaserdrillsparks",
+          "type": "image",
+          "pos": [ -360, 300 ],
+          "size": [ 200, 200 ],
+          "imageType": "simple",
+          "preserveAspect": true,
+          "raycast": false,
+          "expose": false
+        },
+        {
+          "id": "minilaserdrill",
+          "type": "image",
+          "pos": [ -138, 118 ],
+          "size": [ 600, 600 ],
+          "sprite": "embed:minilaserdrill_minigame.png",
+          "imageType": "simple",
+          "preserveAspect": true,
+          "raycast": false,
+          "expose": false
+        }
+      ]
+    },
+    {
+      "id": "electricweldergrab",
+      "type": "image",
+      "size": [ 128, 128 ],
+      "sprite": "uigradientblack",
+      "imageType": "simple",
+      "color": "#FFFFFF00",
+      "preserveAspect": true,
+      "drag": "self",
+      "template": true,
+      "children": [
+        {
+          "id": "electricweldercontact",
+          "type": "image",
+          "pos": [ -189, 279 ],
+          "size": [ 96, 96 ],
+          "imageType": "simple",
+          "preserveAspect": true,
+          "raycast": false,
+          "expose": true
+        },
+        {
+          "id": "electricweldersparks",
+          "type": "image",
+          "pos": [ -200, 279 ],
+          "size": [ 200, 200 ],
+          "imageType": "simple",
+          "preserveAspect": true,
+          "raycast": false,
+          "expose": false
+        },
+        {
+          "id": "electricwelder",
+          "type": "image",
+          "pos": [ 0, 30 ],
+          "size": [ 600, 600 ],
+          "sprite": "embed:electricwelder_minigame.png",
+          "imageType": "simple",
+          "preserveAspect": true,
+          "raycast": false,
+          "expose": false
+        }
+      ]
+    }
+  ]
+}

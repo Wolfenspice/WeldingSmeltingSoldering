@@ -1,0 +1,33 @@
+{
+  "item": {
+    "rawclay": "Raw Clay",
+    "rawclaydsc": "A chunk of raw clay.",
+    "clayfurnace": "Clay Furnace",
+    "clayfurnacedsc": "A primitive furnace made from clay.",
+    "solderingiron": "Soldering Iron",
+    "solderingirondsc": "A primitive soldering iron made from copper.",
+    "furnacepack": "Portable Furnace",
+    "furnacepackdsc": "A portable furnace. Generates heat.",
+    "electricstove": "Electric Stove",
+    "electricstovedsc": "A portable electric stove.",
+    "electricwelder": "Electric Welder",
+    "electricwelderdsc": "A handheld electric welding tool."
+  },
+  "building": {},
+  "moodle": {},
+  "other": {
+    "cqwelding": "Welding",
+    "cqforge": "Forge",
+    "cqsoldering": "Soldering",
+    "weldercannotuse": "Hmm... not sure how to fix this.",
+    "welderneeded": "Need a welding tool to repair this.",
+    "welderbatterydead": "The welder's battery is dead.",
+    "weldernobattery": "The welder needs a battery.",
+    "minigameinstructions": "Drag the patch over a damaged area, then weld it in place."
+  },
+  "log": {},
+  "command": {},
+  "option": {},
+  "liquid": {},
+  "title": {}
+}

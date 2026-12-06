@@ -1,0 +1,141 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>$(ProjectName)</AssemblyName>
+    <Product>Adds new crafting qualities and crafting requirements for metallurgy and advanced technology.</Product>
+    <Version>1.0.0</Version>
+    <AllowUnsafeBlocks>False</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+    <RestoreAdditionalProjectSources>
+            https://api.nuget.org/v3/index.json;
+            https://nuget.bepinex.dev/v3/index.json;
+            https://nuget.samboy.dev/v3/index.json
+        </RestoreAdditionalProjectSources>
+    <Platforms>AnyCPU</Platforms>
+  </PropertyGroup>
+
+  <Import Project="../vars.targets" />
+
+  <ItemGroup>
+    <None Include="..\\vars.targets" Link="vars.targets" />
+    <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.Core" Version="5.*" />
+    <PackageReference Include="BepInEx.PluginInfoProps" Version="2.*" />
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2" PrivateAssets="all" />
+    <PackageReference Include="UnityEngine.Modules" Version="2022.3.62" IncludeAssets="compile" />
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" />
+
+    <Reference Include="Assembly-CSharp" Publicize="true">
+      <HintPath>$(GameAssembliesDir)/Assembly-CSharp.dll</HintPath>
+    </Reference>
+
+    <Reference Include="CUCoreLib">
+      <HintPath>$(BepInExDir)/plugins/CUCoreLib.dll</HintPath>
+    </Reference>
+
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(GameAssembliesDir)/UnityEngine.UI.dll</HintPath>
+    </Reference>
+
+      <Reference Include="Unity.RenderPipelines.Universal.Runtime">
+          <HintPath>$(GameAssembliesDir)/Unity.RenderPipelines.Universal.Runtime.dll</HintPath>
+      </Reference>
+
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(GameAssembliesDir)/Unity.TextMeshPro.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework.TrimEnd(`0123456789`))' == 'net'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.2" PrivateAssets="all" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <!-- Auto-embedded media -->
+    <EmbeddableMediaGlobs>images\\**\\*.png;images\\**\\*.jpg;images\\**\\*.jpeg;images\\**\\*.ase;images\\**\\*.aseprite;assets\\**\\*.png;assets\\**\\*.jpg;assets\\**\\*.jpeg;assets\\**\\*.wav;assets\\**\\*.mp1;assets\\**\\*.mp2;assets\\**\\*.mp3;assets\\**\\*.ogg;assets\\**\\*.cue;assets\\**\\*.aif;assets\\**\\*.aiff;assets\\**\\*.cclui.json</EmbeddableMediaGlobs>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="$(EmbeddableMediaGlobs)" />
+    <Content Remove="$(EmbeddableMediaGlobs)" />
+    <EmbeddedResource Include="$(EmbeddableMediaGlobs)" />
+  </ItemGroup>
+
+  <PropertyGroup>
+  <RequiredFilesToCopy>
+      $(ProjectName).dll;
+  </RequiredFilesToCopy>
+
+    <LocaleFiles>
+        $(SolutionDir)/$(ProjectName)/Locale/EN-com.Wolfenspice.WeldingSmeltingSoldering.json;
+        $(SolutionDir)/$(ProjectName)/Locale/ru-RU-com.Wolfenspice.WeldingSmeltingSoldering.json;
+        $(SolutionDir)/$(ProjectName)/Locale/zh-CN-com.Wolfenspice.WeldingSmeltingSoldering.json;
+    </LocaleFiles>
+
+  <Nullable>enable</Nullable>
+
+  <RootNamespace>Wolfenspice.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <WarningLevel>9999</WarningLevel>
+    <NoWarn>1701;1702;IDE0079;</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <WarningLevel>9999</WarningLevel>
+    <NoWarn>1701;1702;IDE0079;</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x86'">
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <WarningLevel>9999</WarningLevel>
+    <NoWarn>1701;1702;IDE0079;</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <WarningLevel>9999</WarningLevel>
+    <NoWarn>1701;1702;IDE0079;</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <WarningLevel>9999</WarningLevel>
+    <NoWarn>1701;1702;IDE0079;</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x86'">
+    <TreatWarningsAsErrors>True</TreatWarningsAsErrors>
+    <WarningLevel>9999</WarningLevel>
+    <NoWarn>1701;1702;IDE0079;</NoWarn>
+  </PropertyGroup>
+
+  <Target Name="CopyOutputDllsToPluginsFolder" AfterTargets="AfterBuild" Condition="'$(RequiredFilesToCopy)'!=''">
+    <MakeDir Directories="$(BepInExDir)/plugins/$(ProjectName)" />
+  <CombinePath BasePath="$(OutDir)" Paths="$(RequiredFilesToCopy)">
+    <Output TaskParameter="CombinedPaths" ItemName="RequiredFilesToCopy_Combined" />
+  </CombinePath>
+  <Copy SourceFiles="@(RequiredFilesToCopy_Combined)" DestinationFolder="$(BepInExDir)/plugins/$(ProjectName)" />
+</Target>
+
+  <Target Name="CopyLocaleFilesToPluginsFolder" AfterTargets="AfterBuild" Condition="'$(LocaleFiles)' != ''">
+    <MakeDir Directories="$(BepInExDir)/plugins/$(ProjectName)" />
+    <Copy SourceFiles="$(LocaleFiles)" DestinationFolder="$(BepInExDir)/plugins/$(ProjectName)" />
+  </Target>
+
+  <Target Name="CopyFoldersToPluginsFolder" AfterTargets="AfterBuild" Condition="'$(RequiredFoldersToCopy)'!=''">
+  <ItemGroup>
+    <RequiredFolders Include="$(RequiredFoldersToCopy.Split(';'))" />
+    <FilesToCopy Include="%(RequiredFolders.Identity)/**/*" />
+  </ItemGroup>
+  <Copy SourceFiles="@(FilesToCopy)" DestinationFiles="@(FilesToCopy->'$(BepInExDir)/plugins/$(ProjectName)/%(Identity)')" />
+</Target>
+
+  <Target Name="ValidateTemplatePaths" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(GameAssembliesDir)/Assembly-CSharp.dll')" Text="Could not find Assembly-CSharp.dll in the resolved game folder. This template builds against the full game (steamapps\common\Casualties Unknown), not the Demo. Set ManualBaseGamePath/BaseGamePath in vars.targets or pass /p:BaseGamePath=... when building." />
+    <Error Condition="'$(CUCoreLibDllPath)' == '' or !Exists('$(CUCoreLibDllPath)')" Text="Could not find CUCoreLib.dll! Update CUCoreLibDllPath in vars.targets or install/build CUCoreLib first." />
+  </Target>
+</Project>

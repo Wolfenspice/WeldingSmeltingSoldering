@@ -1,0 +1,33 @@
+{
+    "item": {
+      "rawclay": "生黏土",
+      "rawclaydsc": "一块生陶土。",
+      "clayfurnace": "黏土炉",
+      "clayfurnacedsc": "用黏土制成的原始炉子。",
+      "solderingiron": "电烙铁",
+      "solderingirondsc": "一种由铜制成的原始烙铁。",
+      "furnacepack": "便携式冶炼炉",
+      "furnacepackdsc": "便携式冶炼炉。产生热量。",
+      "electricstove": "电灶",
+      "electricstovedsc": "便携式电炉。",
+      "electricwelder": "电焊工",
+      "electricwelderdsc": "手持式焊接工具。"
+    },
+    "building": {},
+    "moodle": {},
+    "other": {
+      "cqwelding": "焊接",
+      "cqforge": "金属锻造",
+      "cqsoldering": "焊料",
+      "weldercannotuse": "嗯……我不确定该怎么修复这个。",
+      "welderneeded": "没有焊机我焊不了。",
+      "welderbatterydead": "焊机的电池没电了。",
+      "weldernobattery": "焊机需要电池。",
+      "minigameinstructions": "将补丁拖到受损区域，然后将其焊接固定。"
+    },
+    "log": {},
+    "command": {},
+    "option": {},
+    "liquid": {},
+    "title": {}
+  }

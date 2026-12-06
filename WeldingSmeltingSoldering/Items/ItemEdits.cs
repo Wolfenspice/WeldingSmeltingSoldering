@@ -1,0 +1,151 @@
+﻿// Copyright(C) 2026
+// 
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+// 
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+// 
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+using CUCoreLib.Helpers;
+using CUCoreLib.Registries;
+using System;
+
+namespace Wolfenspice.WeldingSmeltingSoldering.Items {
+    /// <summary>
+    /// Manages modifications to existing in game items and recipes.
+    /// </summary>
+    public static class ItemEdits {
+        /// <summary>
+        /// Adds a crafting quality requirement to a recipe.
+        /// </summary>
+        /// <param name="recipe">Recipe to modify.</param>
+        /// <param name="requirement">Crafting quality ID of the requirement to add.</param>
+        private static void AddRequirement(Recipe recipe, string requirement) {
+            recipe.items.Add(new RecipeItem(0.0f) { quality = requirement, destroyItem = false });
+        }
+
+        /// <summary>
+        /// Items for which any associated recipes should add "soldering" and "heatsource"
+        /// requirements.
+        /// </summary>
+        private static readonly String[] solderingRecipes = [
+            "circuitboard",
+            "drillrepairkit",
+            "flashlight",
+            "headlamp",
+            "terrainscanner",
+            "geigercounter",
+            "handcrank",
+            "boneweldingtool",
+            "peo",
+            "minilaserdrill",
+            "mediumbattery",
+            "largebattery",
+            "lrd",
+            "aed",
+            "manualdefibrillator",
+            "minifleshrebuilder",
+            "plasmacutter",
+            "watch",
+            "mp3player",
+        ];
+
+        /// <summary>
+        /// Items for which any associated recipes should add "forge" and "hammering" requirements.
+        /// </summary>
+        private static readonly String[] forgeRecipes = [
+            "processedcopper",
+            "scraptube",
+            "scrappanel",
+            "wrench",
+            "machete",
+            "pickaxe",
+            "titaniumslab",
+            "titaniumrod",
+            "titaniumsheet",
+            "titaniumpickaxe",
+            "titaniummachete",
+            "titaniummultitool",
+            "pistol",
+            "rifle",
+            "shotgun",
+        ];
+
+        /// <summary>
+        /// Items for which any associated recipes should add "welding" requirements.
+        /// </summary>
+        private static readonly String[] weldingRecipes = [
+            "scubadivinggear",
+            "scaffoldingpack",
+            "steelprosthesis",
+            "peo",
+            "plasmacutter",
+        ];
+
+        /// <summary>
+        /// Tools to add the "welding" attribute to.
+        /// </summary>
+        private static readonly String[] weldingTools = [
+            "minilaserdrill",
+        ];
+
+        /// <summary>
+        /// Updates existing items and recipes to add new qualities and attributes.
+        /// </summary>
+        public static void Register() {
+            // Add a new recipe for scrap cubes that uses the forge.
+            RecipeRegistry.Register(new Recipe {
+                INT = 6,
+                category = Recipes.RecipeCategory.Utilities,
+                result = new RecipeResult { id = "scrapcube", amount = 1 },
+                items = [
+                    new RecipeItem(0.9f){ specificId = "scrapmetal"},
+                    new RecipeItem(0.0f){ quality = Qualities.Forge, destroyItem = false },
+                    new RecipeItem(0.0f){ quality = Qualities.Hammering, destroyItem = false },
+                ]
+            });
+
+            // Rework several recipes for balance/readability.
+            // For some reason, rebuilding the entire recipe from scratch causes issues with QoL Unknown,
+            // so just remove specific items from the existing recipes.
+
+            // Update existing recipes to require soldering and heat.
+            foreach (var recipeId in solderingRecipes) {
+                CUCoreUtils.EditRecipe(recipeId, recipe => {
+                    AddRequirement(recipe, Qualities.Soldering);
+                    AddRequirement(recipe, Qualities.HeatSource);
+                });
+            }
+
+            // Update existing recipes to require forge and hammering.
+            foreach (var recipeId in forgeRecipes) {
+                CUCoreUtils.EditRecipe(recipeId, recipe => {
+                    AddRequirement(recipe, Qualities.Forge);
+                    AddRequirement(recipe, Qualities.Hammering);
+                });
+            }
+
+            // Update existing recipes to require welding.
+            foreach (var recipeId in weldingRecipes) {
+                CUCoreUtils.EditRecipe(recipeId, recipe => {
+                    AddRequirement(recipe, Qualities.Welding);
+                });
+            }
+
+            // Add welding quality to existing tools and make them slightly more powerful.
+            foreach (var toolId in weldingTools) {
+                CUCoreUtils.EditVanillaItem(toolId, item => {
+                    item.qualities.Add(new CraftingQuality(Qualities.Welding, 40f));
+                    item.weight -= 0.2f;
+                });
+            }
+        }
+    }
+}
