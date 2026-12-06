@@ -147,7 +147,7 @@ Crafting the following items now requires a tool with welding capabilities (eith
 
 The prosthetic repair minigame has been replaced with a new one that requires a welding tool. Each limb to repair (shoulder, forearm, hand, thigh, calf, foot) gets its own unique artwork for the minigame.
 
-![Prosthetic Minigame](images/minigame.png "Prosthetic Minigame")
+![Prosthetic Minigame](images/prostheticminigame.png "Prosthetic Minigame")
 
 To repair a prosthetic, you must have either an electric welder or a mini laser drill.
 
