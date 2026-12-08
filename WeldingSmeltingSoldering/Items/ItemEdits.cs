@@ -112,10 +112,6 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                 ]
             });
 
-            // Rework several recipes for balance/readability.
-            // For some reason, rebuilding the entire recipe from scratch causes issues with QoL Unknown,
-            // so just remove specific items from the existing recipes.
-
             // Update existing recipes to require soldering and heat.
             foreach (var recipeId in solderingRecipes) {
                 CUCoreUtils.EditRecipe(recipeId, recipe => {

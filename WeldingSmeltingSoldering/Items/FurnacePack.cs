@@ -52,7 +52,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         /// <summary>
         /// Frames for the animated furnace pack.
         /// </summary>
-        private static readonly Sprite[] furnacePackFrames = SpriteAnimator.LoadFrames("furnacepack", 15);
+        private static readonly Sprite[] furnacePackFrames = SpriteAnimator.LoadFrames("furnacepack", 16);
 
         /// <summary>
         /// Registers new items with the <see cref="ItemRegistry"/> and recipes with the <see cref="RecipeRegistry"/>.
@@ -96,7 +96,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                         ["lightSize"] = 0.5f,
                         ["audioVolume"] = 0.2f,
                         ["frames"] = furnacePackFrames,
-                        ["framesPerSecond"] = 1.5f
+                        ["framesPerSecond"] = 3.0f
                     },
                     DropPool = DropPool.AllTraders | DropPool.Corpse | DropPool.ContainerCrate,
                     WorldSpawnPerChunk = 0.02f

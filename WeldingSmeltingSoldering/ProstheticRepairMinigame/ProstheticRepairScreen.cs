@@ -25,7 +25,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering.ProstheticRepairMinigame {
     public sealed class ProstheticRepairScreen {
 
         /// <summary>
-        /// The main <see cref="CUCoreUISc"/>
+        /// The main <see cref="CUCoreUIScreen"/>.
         /// </summary>
         private CUCoreUIScreen? screen;
 
