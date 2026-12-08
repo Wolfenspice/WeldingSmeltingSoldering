@@ -13,9 +13,6 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-using CUCoreLib.Registries;
-using Wolfenspice.WeldingSmeltingSoldering.Locale;
-
 namespace Wolfenspice.WeldingSmeltingSoldering.Items {
     /// <summary>
     /// Defines common crafting qualities.
@@ -24,15 +21,15 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         /// <summary>
         /// String indicating welding quality.
         /// </summary>
-        public static string Welding { get; private set; } = LocaleRegistry.Get(LocaleConstants.Other, "cqwelding", "Welding");
+        public const string Welding = "welding";
         /// <summary>
         /// String indicating forge quality.
         /// </summary>
-        public static string Forge { get; private set; } = LocaleRegistry.Get(LocaleConstants.Other, "cqforge", "Forge");
+        public const string Forge = "forge";
         /// <summary>
         /// String indicating soldering quality.
         /// </summary>
-        public static string Soldering { get; private set; } = LocaleRegistry.Get(LocaleConstants.Other, "cqsoldering", "Soldering");
+        public const string Soldering = "soldering";
         /// <summary>
         /// Heat source quality ID matching the quality ID from the game.
         /// </summary>
