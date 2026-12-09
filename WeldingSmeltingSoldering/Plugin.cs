@@ -31,6 +31,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering {
     [BepInDependency("com.Canyue.CasualtieCraft", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.mayzmae.milkyrecipes", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.a4kk.moreRepairRecipesAndCustomItems", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(DependencyConstants.HerobrineProsthetics, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin {
 
         private readonly Harmony harmony = new(PluginInfo.ModGUID);

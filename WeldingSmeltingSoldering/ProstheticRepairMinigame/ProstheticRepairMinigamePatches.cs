@@ -100,20 +100,25 @@ namespace Wolfenspice.WeldingSmeltingSoldering.ProstheticRepairMinigame {
             /// <param name="limb">The limb on which the repair is being made.</param>
             /// <param name="holeCount">The number of holes to place.</param>
             /// <param name="prosthesisType">The type of the prosthetic.</param>
-            /// <returns>Always false to prevent running the original minigame.</returns>
+            /// <returns>
+            /// True if the base game or otherwise patched <see cref="Item.TryProsthesisRepair(Item, Limb, int, string)"/>
+            /// should run, false otherwise.
+            /// </returns>
             [HarmonyPrefix]
+            [HarmonyBefore("com.HerobrinesProsthetics")]
             private static bool Prefix(Item item, Limb limb, int holeCount, string prosthesisType) {
-                if (!limb.prostheticInfo.hasProsthetic) {
-                    return false;
-                }
-                if (limb.dislocated) {
-                    return false;
-                }
-                if (limb.muscleHealth >= 99f) {
-                    return false;
-                }
-                if (limb.prostheticInfo.itemId != prosthesisType) {
-                    return false;
+                string itemID = limb.prostheticInfo.itemId.ToLower();
+                if (
+                    !limb.prostheticInfo.hasProsthetic ||
+                    limb.dislocated ||
+                    limb.muscleHealth >= 99f ||
+                    limb.prostheticInfo.itemId != prosthesisType ||
+                    itemID == "peglimb" || // Base game wooden prosthetic
+                    itemID == "prosthetic_arm_wood" || // Herobrine Prosthetics wooden arm
+                    itemID == "prosthetic_leg_wood" // Herobrine Prosthetics wooden leg
+                ) {
+                    // If the limb is wooden or need not be repaired, do not override the minigame.
+                    return true;
                 }
                 var body = PlayerCamera.main.body;
                 if (body.skills.INT < 12) {
@@ -129,6 +134,11 @@ namespace Wolfenspice.WeldingSmeltingSoldering.ProstheticRepairMinigame {
                         else {
                             limb.body.talker.Talk(ProstheticRepairConstants.WelderNoBattery);
                         }
+                    }
+                    // If the Herobrine Prosthetics mod is present, use the custom minigames provided
+                    // by that mod instead.
+                    else if (Harmony.HasAnyPatches(DependencyConstants.HerobrineProsthetics)) {
+                        return true;
                     }
                     else {
                         CUCoreMinigames.TryStartDefinition(() => new ProstheticRepairMinigameOverride(item, bestWelder, limb), item);

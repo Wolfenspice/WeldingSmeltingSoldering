@@ -55,6 +55,31 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
             "plasmacutter",
             "watch",
             "mp3player",
+            "gravbag",
+            // Added by Herobrine Prosthetics
+            "prosthetic_arm_scrap",
+            "prosthetic_leg_scrap",
+            "prosthetic_arm_titanium",
+            "prosthetic_leg_titanium",
+            "augment_steadyhand",
+            "augment_powergrip",
+            "augment_hacking",
+            "augment_powersteps",
+            "augment_treadmill",
+            "augment_rtg",
+            "augment_ballistic",
+            "augment_regen",
+            "augment_ts",
+            "augment_implant_tool",
+            "neuromod_painblock",
+            "neuromod_crackedpainmod",
+            "neuromod_trapdetect",
+            "neuromod_sonicscreamer",
+            "neuromod_adrenalinesurge",
+            "neuromod_lockin",
+            "neuromod_sandivistian",
+            "neuromod_scanningchip",
+            "neuromod_scanningchip",
         ];
 
         /// <summary>
@@ -87,6 +112,11 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
             "steelprosthesis",
             "peo",
             "plasmacutter",
+            // Added by Herobrine Prosthetics
+            "prosthetic_arm_scrap",
+            "prosthetic_leg_scrap",
+            "prosthetic_arm_titanium",
+            "prosthetic_leg_titanium",
         ];
 
         /// <summary>
