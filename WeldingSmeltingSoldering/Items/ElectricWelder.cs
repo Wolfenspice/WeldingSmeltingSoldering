@@ -16,7 +16,6 @@
 using CUCoreLib.Data;
 using CUCoreLib.Helpers;
 using CUCoreLib.Registries;
-using Wolfenspice.WeldingSmeltingSoldering.Locale;
 
 namespace Wolfenspice.WeldingSmeltingSoldering.Items {
     /// <summary>
@@ -39,16 +38,6 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         private const string Description = "A handheld electric welding tool.";
 
         /// <summary>
-        /// Localized name for the item.
-        /// </summary>
-        private static string LocalizedName => LocaleRegistry.Get(LocaleConstants.Item, StringID, Name);
-
-        /// <summary>
-        /// Localized description for the item.
-        /// </summary>
-        private static string LocalizedDescription => LocaleRegistry.Get(LocaleConstants.Item, StringID + LocaleConstants.Dsc, Description);
-
-        /// <summary>
         /// Registers new items with the <see cref="ItemRegistry"/> and recipes with the <see cref="RecipeRegistry"/>.
         /// </summary>
         public static void Register() {
@@ -58,8 +47,8 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                 StringID,
                 new CustomItemInfo {
                     category = "tool",
-                    fullName = LocalizedName,
-                    description = LocalizedDescription,
+                    fullName = Name,
+                    description = Description,
                     Icon = icon,
                     usable = false,
                     usableWithLMB = false,

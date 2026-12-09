@@ -18,7 +18,6 @@ using CUCoreLib.Helpers;
 using CUCoreLib.Registries;
 using HarmonyLib;
 using UnityEngine;
-using Wolfenspice.WeldingSmeltingSoldering.Locale;
 
 namespace Wolfenspice.WeldingSmeltingSoldering.Items {
     /// <summary>
@@ -41,16 +40,6 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         private const string Description = "A chunk of raw clay.";
 
         /// <summary>
-        /// Localized name for the item.
-        /// </summary>
-        private static string LocalizedName => LocaleRegistry.Get(LocaleConstants.Item, StringID, Name);
-
-        /// <summary>
-        /// Localized description for the item.
-        /// </summary>
-        private static string LocalizedDescription => LocaleRegistry.Get(LocaleConstants.Item, StringID + LocaleConstants.Dsc, Description);
-
-        /// <summary>
         /// Drop chance when breaking a clay block.
         /// </summary>
         private const float DropChance = 0.2f;
@@ -66,8 +55,8 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         public static void Register() {
             ItemRegistry.Register(StringID, new CustomItemInfo {
                 category = "trash",
-                fullName = LocalizedName,
-                description = LocalizedDescription,
+                fullName = Name,
+                description = Description,
                 weight = 0.2f,
                 combineable = true,
                 value = 1,

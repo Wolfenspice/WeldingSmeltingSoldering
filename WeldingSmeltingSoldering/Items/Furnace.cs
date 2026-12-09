@@ -17,7 +17,6 @@ using CUCoreLib.Data;
 using CUCoreLib.Helpers;
 using CUCoreLib.Registries;
 using UnityEngine;
-using Wolfenspice.WeldingSmeltingSoldering.Locale;
 
 namespace Wolfenspice.WeldingSmeltingSoldering.Items {
     /// <summary>
@@ -40,16 +39,6 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         private const string Description = "A primitive furnace made from clay.";
 
         /// <summary>
-        /// Localized name for the item.
-        /// </summary>
-        private static string LocalizedName => LocaleRegistry.Get(LocaleConstants.Item, StringID, Name);
-
-        /// <summary>
-        /// Localized description for the item.
-        /// </summary>
-        private static string LocalizedDescription => LocaleRegistry.Get(LocaleConstants.Item, StringID + LocaleConstants.Dsc, Description);
-
-        /// <summary>
         /// Frames for the animated furnace effect.
         /// </summary>
         private static readonly Sprite[] furnaceEffectFrames = SpriteAnimator.LoadFrames("furnace", 19);
@@ -64,8 +53,8 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                 StringID,
                 new CustomItemInfo {
                     category = "custom",
-                    fullName = LocalizedName,
-                    description = LocalizedDescription,
+                    fullName = Name,
+                    description = Description,
                     decayMinutes = 30f,
                     Icon = icon,
                     usable = false,
