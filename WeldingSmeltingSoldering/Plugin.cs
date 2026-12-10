@@ -16,7 +16,6 @@
 using BepInEx;
 using CUCoreLib.Helpers;
 using HarmonyLib;
-using System.IO;
 using Wolfenspice.WeldingSmeltingSoldering.Items;
 using Wolfenspice.WeldingSmeltingSoldering.ProstheticRepairMinigame;
 
@@ -43,31 +42,22 @@ namespace Wolfenspice.WeldingSmeltingSoldering {
         public void Awake() {
             WeldingSmeltingSoldering.Logger.Initialize(base.Logger);
             Instance = this;
-            var bepinexRoot = new DirectoryInfo(Path.GetDirectoryName(Info.Location)).Parent.Parent;
-            if (bepinexRoot.Name.ToLower() != "bepinex") {
-                WeldingSmeltingSoldering.Logger.LogError(
-                    $"Unexpected BepInEx root directory: {bepinexRoot.FullName}. WeldingSmeltingSoldering must be " +
-                    "installed as 'Casualties Unknown/BepInEx/plugins/WeldingSmeltingSoldering/WeldingSmeltingSoldering.dll'."
-                );
-            }
-            else {
-                try {
-                    AssetLoader.CacheAudioClip(ProstheticRepairConstants.WeldingLoopClipCache, AssetLoader.LoadEmbeddedAudio("welding.mp3"));
-                    AssetLoader.CacheAudioClip(ProstheticRepairConstants.WeldCompleteClipCache, AssetLoader.LoadEmbeddedAudio("metalting.mp3"));
-                    Clay.Register();
-                    Furnace.Register();
-                    SolderingIron.Register();
-                    FurnacePack.Register();
-                    ElectricStove.Register();
-                    ElectricWelder.Register();
-                    ItemEdits.Register();
+            try {
+                AssetLoader.CacheAudioClip(ProstheticRepairConstants.WeldingLoopClipCache, AssetLoader.LoadEmbeddedAudio("welding.mp3"));
+                AssetLoader.CacheAudioClip(ProstheticRepairConstants.WeldCompleteClipCache, AssetLoader.LoadEmbeddedAudio("metalting.mp3"));
+                Clay.Register();
+                Furnace.Register();
+                SolderingIron.Register();
+                FurnacePack.Register();
+                ElectricStove.Register();
+                ElectricWelder.Register();
+                ItemEdits.Register();
 
-                    harmony.PatchAll();
-                    WeldingSmeltingSoldering.Logger.LogInfo($"Plugin '{PluginInfo.ModName}' is loaded!");
-                }
-                catch (System.Exception ex) {
-                    WeldingSmeltingSoldering.Logger.LogError($"Failed to initialize {PluginInfo.ModName}:{ex.Message}\n\n{ex.StackTrace}");
-                }
+                harmony.PatchAll();
+                WeldingSmeltingSoldering.Logger.LogInfo($"Plugin '{PluginInfo.ModName}' is loaded!");
+            }
+            catch (System.Exception ex) {
+                WeldingSmeltingSoldering.Logger.LogError($"Failed to initialize {PluginInfo.ModName}:{ex.Message}\n\n{ex.StackTrace}");
             }
         }
     }

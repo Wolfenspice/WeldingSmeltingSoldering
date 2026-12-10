@@ -3,7 +3,7 @@
     <TargetFramework>net48</TargetFramework>
     <AssemblyName>$(ProjectName)</AssemblyName>
     <Product>Adds new crafting qualities and crafting requirements for metallurgy and advanced technology.</Product>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <AllowUnsafeBlocks>False</AllowUnsafeBlocks>
     <LangVersion>latest</LangVersion>
     <RestoreAdditionalProjectSources>
@@ -30,7 +30,7 @@
     </Reference>
 
     <Reference Include="CUCoreLib">
-      <HintPath>$(BepInExDir)/plugins/CUCoreLib.dll</HintPath>
+      <HintPath>$(BepInExDir)/plugins/CUCoreLib/CUCoreLib.dll</HintPath>
     </Reference>
 
     <Reference Include="UnityEngine.UI">

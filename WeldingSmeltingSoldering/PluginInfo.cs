@@ -20,6 +20,6 @@ namespace Wolfenspice.WeldingSmeltingSoldering {
     public static class PluginInfo {
         public const string ModGUID = "com.Wolfenspice.WeldingSmeltingSoldering";
         public const string ModName = "WeldingSmeltingSoldering";
-        public const string ModVersion = "1.1.0";
+        public const string ModVersion = "1.1.1";
     }
 }

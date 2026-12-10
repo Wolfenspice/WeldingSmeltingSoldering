@@ -132,14 +132,14 @@
         <CUCoreLibDllPath>$(BepInExDir)\plugins\CUCoreLib\CUCoreLib.dll</CUCoreLibDllPath>
       </PropertyGroup>
     </When>
-    <When Condition="Exists('$(MSBuildThisFileDirectory)..\CUCoreLib\bin\Debug\CUCoreLib.dll')">
+    <When Condition="Exists('$(MSBuildThisFileDirectory)..\..\CUCoreLib\bin\Debug\CUCoreLib.dll')">
       <PropertyGroup>
-        <CUCoreLibDllPath>$(MSBuildThisFileDirectory)..\CUCoreLib\bin\Debug\CUCoreLib.dll</CUCoreLibDllPath>
+        <CUCoreLibDllPath>$(MSBuildThisFileDirectory)..\..\CUCoreLib\bin\Debug\CUCoreLib.dll</CUCoreLibDllPath>
       </PropertyGroup>
     </When>
-    <When Condition="Exists('$(MSBuildThisFileDirectory)..\CUCoreLib\bin\Release\CUCoreLib.dll')">
+    <When Condition="Exists('$(MSBuildThisFileDirectory)..\..\CUCoreLib\bin\Release\CUCoreLib.dll')">
       <PropertyGroup>
-        <CUCoreLibDllPath>$(MSBuildThisFileDirectory)..\CUCoreLib\bin\Release\CUCoreLib.dll</CUCoreLibDllPath>
+        <CUCoreLibDllPath>$(MSBuildThisFileDirectory)..\..\CUCoreLib\bin\Release\CUCoreLib.dll</CUCoreLibDllPath>
       </PropertyGroup>
     </When>
   </Choose>
