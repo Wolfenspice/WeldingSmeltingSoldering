@@ -42,7 +42,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         /// <summary>
         /// Drop chance when breaking a clay block.
         /// </summary>
-        private const float DropChance = 0.2f;
+        private const float DropChance = 0.15f;
 
         /// <summary>
         /// The ID of the clay block type from the base game.
@@ -96,15 +96,12 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                     // If this hit is about to destroy the block, potentially spawn raw clay from the block.
                     // Note that this generally can't be implemented with a Postfix because the block GameObject will
                     // already be destroyed. There is a potential for peculiar behavior here.
-                    if (currentDamage + dmg >= blockInfo.health && Random.value <= DropChance) {
+                    // Only drop clay from blocks that are likely within view.
+                    var blockPos = __instance.BlockToWorldPos(pos);
+                    if (currentDamage + dmg >= blockInfo.health && Random.value <= DropChance && MultiplayerUtilities.IsAnyPlayerWithin(blockPos, 50.0f)) {
                         var createResult = Utils.Create("rawclay", __instance.BlockToWorldPos(pos), Random.value * 360.0f);
                         Logger.LogInfo($"Spawned clay at {__instance.BlockToWorldPos(pos)}.");
-                        if (createResult == null) {
-                            Logger.LogWarning("Could not spawn clay chunk after breaking clay block.");
-                        }
-                        else {
-                            createResult.gameObject.GetComponent<Item>().condition = Random.Range(0.1f, 0.5f);
-                        }
+                        createResult?.gameObject.GetComponent<Item>().condition = Random.Range(0.1f, 0.5f);
                     }
                 }
             }
