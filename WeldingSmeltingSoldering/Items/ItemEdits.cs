@@ -16,6 +16,7 @@
 using CUCoreLib.Helpers;
 using CUCoreLib.Registries;
 using System;
+using System.Linq;
 
 namespace Wolfenspice.WeldingSmeltingSoldering.Items {
     /// <summary>
@@ -27,8 +28,20 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         /// </summary>
         /// <param name="recipe">Recipe to modify.</param>
         /// <param name="requirement">Crafting quality ID of the requirement to add.</param>
-        private static void AddRequirement(Recipe recipe, string requirement) {
-            recipe.items.Add(new RecipeItem(0.0f) { quality = requirement, destroyItem = false });
+        private static void AddRequirement(Recipe recipe, string requirement, float condition = 0.0f) {
+            recipe.items.Add(new RecipeItem(condition) { quality = requirement, destroyItem = false });
+        }
+
+        /// <summary>
+        /// Mods the condition requirement on an existing quality.
+        /// </summary>
+        /// <param name="recipe">The recipe to alter.</param>
+        /// <param name="requirement">The quality requirement identifier to alter.</param>
+        /// <param name="condition">The new required condition for the quality.</param>
+        private static void ModRequirement(Recipe recipe, string requirement, float condition) {
+            foreach (var item in recipe.items.Where(item => item.quality.id == requirement)) {
+                item.minimumCondition = condition;
+            }
         }
 
         /// <summary>
@@ -80,6 +93,25 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
             "neuromod_sandivistian",
             "neuromod_scanningchip",
             "neuromod_scanningchip",
+        ];
+
+        /// <summary>
+        /// Recipes for which to modify the heat source requirement to specify a condition.
+        /// Now required since a heat source may not be destroyed when it reaches 0% condition.
+        /// </summary>
+        private static readonly String[] heatsourceRecipes = [
+            "fat",
+            "refinedjuice",
+            "water",
+            "charcoal",
+            "bread",
+            "pancake",
+            "torch",
+            "nutrientbar",
+            "pemmican",
+            "foliagemeal",
+            "burger",
+            "soup",
         ];
 
         /// <summary>
@@ -146,14 +178,21 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
             foreach (var recipeId in solderingRecipes) {
                 CUCoreUtils.EditRecipe(recipeId, recipe => {
                     AddRequirement(recipe, Qualities.Soldering);
-                    AddRequirement(recipe, Qualities.HeatSource);
+                    AddRequirement(recipe, Qualities.HeatSource, 0.05f);
+                });
+            }
+
+            // Update existing recipes to require heatsource with >0% condition.
+            foreach (var recipeId in heatsourceRecipes) {
+                CUCoreUtils.EditRecipe(recipeId, recipe => {
+                    ModRequirement(recipe, Qualities.HeatSource, 0.05f);
                 });
             }
 
             // Update existing recipes to require forge and hammering.
             foreach (var recipeId in forgeRecipes) {
                 CUCoreUtils.EditRecipe(recipeId, recipe => {
-                    AddRequirement(recipe, Qualities.Forge);
+                    AddRequirement(recipe, Qualities.Forge, 0.05f);
                     AddRequirement(recipe, Qualities.Hammering);
                 });
             }
@@ -161,7 +200,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
             // Update existing recipes to require welding.
             foreach (var recipeId in weldingRecipes) {
                 CUCoreUtils.EditRecipe(recipeId, recipe => {
-                    AddRequirement(recipe, Qualities.Welding);
+                    AddRequirement(recipe, Qualities.Welding, 0.05f);
                 });
             }
 

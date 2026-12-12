@@ -35,6 +35,16 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         private SpriteRenderer? renderer;
 
         /// <summary>
+        /// Indicates if the effect requires a battery to play.
+        /// </summary>
+        private bool requiresBattery;
+
+        /// <summary>
+        /// Indicates if the item uses a battery.
+        /// </summary>
+        private bool itemUsesBattery;
+
+        /// <summary>
         /// Called when the object is instantiated.
         /// </summary>
         public void Awake() {
@@ -42,15 +52,25 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
             renderer = GetComponent<SpriteRenderer>();
             effectAnimator = new(
                 ItemRegistry.GetCustomData<Sprite[]>(item, "frames", []),
-                ItemRegistry.GetCustomData(item, "framesPerSecond", 1.0f)
+                ItemRegistry.GetCustomData(item, "framesPerSecond", 1.0f),
+                ItemRegistry.GetCustomData(item, "resetFrame", 0)
             );
+            requiresBattery = ItemRegistry.GetCustomData(item, "requiresBattery", false);
+            if (requiresBattery) {
+                itemUsesBattery = item.UsesBattery();
+            }
         }
 
         /// <summary>
         /// Main update loop.
         /// </summary>
         public void Update() {
-            if (item == null) {
+            if (item == null || effectAnimator == null) {
+                return;
+            }
+            if (requiresBattery && itemUsesBattery && !item.HasChargedBattery()) {
+                Sprite resetframe = effectAnimator.Reset();
+                renderer?.sprite = resetframe;
                 return;
             }
             Sprite? frame = effectAnimator?.GetFrame(Time.deltaTime);

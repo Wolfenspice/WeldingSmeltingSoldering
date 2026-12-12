@@ -81,7 +81,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                     new RecipeItem(0.0f){ specificId = "bundleofwires" },
                     new RecipeItem(0.9f){ specificId = "smallbattery" },
                     new RecipeItem(0.0f){ quality = Qualities.Soldering, destroyItem = false},
-                    new RecipeItem(0.0f){ quality = Qualities.HeatSource, destroyItem = false},
+                    new RecipeItem(0.01f){ quality = Qualities.HeatSource, destroyItem = false},
                 ]
             });
         }

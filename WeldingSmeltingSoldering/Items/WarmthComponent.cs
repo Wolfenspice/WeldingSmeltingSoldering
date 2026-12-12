@@ -13,7 +13,6 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-using BepInEx;
 using CUCoreLib.Registries;
 using UnityEngine;
 
@@ -37,12 +36,26 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         private float warmthRange;
 
         /// <summary>
+        /// Indicates if the effect requires a battery.
+        /// </summary>
+        private bool requiresBattery = false;
+
+        /// <summary>
+        /// Indicates if the item uses a battery.
+        /// </summary>
+        private bool itemUsesBattery = false;
+
+        /// <summary>
         /// Called when the object is instantiated.
         /// </summary>
         private void Awake() {
             item = GetComponent<Item>();
             warmth = ItemRegistry.GetCustomData(item, "warmth", 0.0f);
             warmthRange = ItemRegistry.GetCustomData(item, "warmthRange", 0.0f);
+            requiresBattery = ItemRegistry.GetCustomData(item, "requiresBattery", false);
+            if (requiresBattery) {
+                itemUsesBattery = item.UsesBattery();
+            }
         }
 
         /// <summary>
@@ -51,7 +64,9 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         private void Update() {
             if (item == null) return;
             // If this item is battery-powered, only provide warmth if it has a battery and charge.
-            if (item.battery != null && !item.battery.batteryType.IsNullOrWhiteSpace() && (!item.battery.hasCharge || !item.battery.hasBattery)) return;
+            if (requiresBattery && itemUsesBattery && !item.HasChargedBattery()) {
+                return;
+            }
             Body? body = PlayerCamera.main?.body;
             if (body != null && (transform.position - body.transform.position).sqrMagnitude <= warmthRange) {
                 body.temperature += warmth * Time.deltaTime;

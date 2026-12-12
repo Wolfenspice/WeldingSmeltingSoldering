@@ -14,17 +14,38 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 using CUCoreLib.Helpers;
+using System.Linq;
 using UnityEngine;
 
 namespace Wolfenspice.WeldingSmeltingSoldering {
     /// <summary>
     /// Animates the welding spark effect.
     /// </summary>
-    public class SpriteAnimator(Sprite[] frames, float framesPerSecond) {
+    public class SpriteAnimator(Sprite[] frames, float framesPerSecond, int resetFrame = 0) {
 
+        /// <summary>
+        /// The frames for animating the sprite.
+        /// </summary>
         private readonly Sprite[] frames = frames;
+
+        /// <summary>
+        /// The animation rate in frames per second.
+        /// </summary>
         private readonly float framesPerSecond = framesPerSecond;
+
+        /// <summary>
+        /// The frame that is considered to be the starting frame.
+        /// </summary>
+        private readonly int resetFrame = resetFrame;
+
+        /// <summary>
+        /// The time elapsed since the last update.
+        /// </summary>
         private float elapsed = 0.0f;
+
+        /// <summary>
+        /// The index of the current frame.
+        /// </summary>
         private int currentFrame = 0;
 
         /// <summary>
@@ -40,6 +61,15 @@ namespace Wolfenspice.WeldingSmeltingSoldering {
                 frames[i] = AssetLoader.LoadEmbeddedSprite($"{embeddedAssetRoot}.frame_{(i + 1).ToString().PadLeft(3, '0')}.png");
             }
             return frames;
+        }
+
+        /// <summary>
+        /// Resets the animation to the starting frame and returns the starting frame.
+        /// </summary>
+        /// <returns>The starting frame.</returns>
+        public Sprite Reset() {
+            currentFrame = resetFrame < frames.Count() ? resetFrame : 0;
+            return CurrentFrame();
         }
 
         /// <summary>

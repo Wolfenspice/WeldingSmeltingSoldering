@@ -45,6 +45,16 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         private static readonly GameObject? campfirePrefab = Resources.Load<GameObject>("campfire");
 
         /// <summary>
+        /// Indicates if the effect requires a battery.
+        /// </summary>
+        private bool requiresBattery = false;
+
+        /// <summary>
+        /// Indicates if the item uses a battery.
+        /// </summary>
+        private bool itemUsesBattery = false;
+
+        /// <summary>
         /// Called when the object is instantiated.
         /// </summary>
         public void Awake() {
@@ -85,15 +95,9 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
             else {
                 Logger.LogError("Cannot load campfire audio, potentially incorrect prefab type.");
             }
-        }
-
-        /// <summary>
-        /// Invoked after Awake and before Update.
-        /// </summary>
-        public void Start() {
-            if (campfireLoop != null && !campfireLoop.isPlaying) {
-                campfireLoop.enabled = true;
-                campfireLoop.Play();
+            requiresBattery = ItemRegistry.GetCustomData(item, "requiresBattery", false);
+            if (requiresBattery) {
+                itemUsesBattery = item.UsesBattery();
             }
         }
 
@@ -101,13 +105,19 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         /// Main update loop.
         /// </summary>
         public void Update() {
-            if (item == null) {
+            if (item == null || campfireLoop == null || light == null) {
                 return;
             }
-            if (item.isWet) {
-                item.condition -= Time.deltaTime;
+            if (requiresBattery && itemUsesBattery && !item.HasChargedBattery()) {
+                light.intensity = 0.0f;
+                campfireLoop.Stop();
+                return;
             }
-            light?.intensity = 1f + Mathf.PerlinNoise1D(Time.time * 5f);
+            if (!campfireLoop.isPlaying) {
+                campfireLoop.enabled = true;
+                campfireLoop.Play();
+            }
+            light.intensity = 1f + Mathf.PerlinNoise1D(Time.time * 5f);
         }
     }
 }

@@ -85,7 +85,9 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                         ["lightSize"] = 0.5f,
                         ["audioVolume"] = 0.2f,
                         ["frames"] = furnacePackFrames,
-                        ["framesPerSecond"] = 3.0f
+                        ["framesPerSecond"] = 3.0f,
+                        ["resetFrame"] = 14,
+                        ["requiresBattery"] = true,
                     },
                     DropPool = DropPool.AllTraders | DropPool.Corpse | DropPool.ContainerCrate,
                     WorldSpawnPerChunk = 0.02f
