@@ -19,6 +19,10 @@ namespace Wolfenspice.WeldingSmeltingSoldering {
     /// </summary>
     public static class DependencyConstants {
         /// <summary>
+        /// The name of CUCoreLib as registered with Harmony.
+        /// </summary>
+        public const string CUCoreLib = "net.cucorelib";
+        /// <summary>
         /// The name of the Prosthetics mod as registered with Harmony.
         /// </summary>
         public const string HerobrineProsthetics = "com.HerobrinesProsthetics";

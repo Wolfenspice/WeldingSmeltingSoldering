@@ -24,7 +24,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering {
     /// Defines the main plugin for the mod.
     /// </summary>
     [BepInPlugin(PluginInfo.ModGUID, PluginInfo.ModName, PluginInfo.ModVersion)]
-    [BepInDependency("net.cucorelib")]
+    [BepInDependency(DependencyConstants.CUCoreLib)]
     // Load this mod after a few known mods that alter recipes.
     [BepInDependency("org.bepinex.plugins.qol_unknown", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.Canyue.CasualtieCraft", BepInDependency.DependencyFlags.SoftDependency)]

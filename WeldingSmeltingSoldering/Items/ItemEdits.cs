@@ -39,7 +39,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         /// <param name="requirement">The quality requirement identifier to alter.</param>
         /// <param name="condition">The new required condition for the quality.</param>
         private static void ModRequirement(Recipe recipe, string requirement, float condition) {
-            foreach (var item in recipe.items.Where(item => item.quality.id == requirement)) {
+            foreach (var item in recipe.items.Where(item => item != null && item.quality != null && item.quality.id == requirement)) {
                 item.minimumCondition = condition;
             }
         }
@@ -101,6 +101,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         /// </summary>
         private static readonly String[] heatsourceRecipes = [
             "fat",
+            "biochem",
             "refinedjuice",
             "water",
             "charcoal",

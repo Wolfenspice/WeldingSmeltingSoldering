@@ -105,7 +105,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering.ProstheticRepairMinigame {
             /// should run, false otherwise.
             /// </returns>
             [HarmonyPrefix]
-            [HarmonyBefore("com.HerobrinesProsthetics")]
+            [HarmonyBefore(DependencyConstants.HerobrineProsthetics)]
             private static bool Prefix(Item item, Limb limb, int holeCount, string prosthesisType) {
                 string itemID = limb.prostheticInfo.itemId.ToLower();
                 if (

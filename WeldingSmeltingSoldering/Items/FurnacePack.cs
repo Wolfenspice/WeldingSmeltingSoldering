@@ -76,7 +76,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                     wearableVisualOffset = 5,
                     WornSprite = icon,
                     Battery = new BatteryProperties {
-                        Preset = BatteryItem.BatteryPreset.Medium
+                        Preset = BatteryItem.BatteryPreset.Large
                     },
                     CustomData =
                     {
@@ -88,6 +88,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                         ["framesPerSecond"] = 3.0f,
                         ["resetFrame"] = 14,
                         ["requiresBattery"] = true,
+                        ["batterySpawnType"] = "mediumbattery",
                     },
                     DropPool = DropPool.AllTraders | DropPool.Corpse | DropPool.ContainerCrate,
                     WorldSpawnPerChunk = 0.02f
