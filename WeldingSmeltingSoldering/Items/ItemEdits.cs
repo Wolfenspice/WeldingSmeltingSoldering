@@ -29,7 +29,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         /// <param name="recipe">Recipe to modify.</param>
         /// <param name="requirement">Crafting quality ID of the requirement to add.</param>
         private static void AddRequirement(Recipe recipe, string requirement, float condition = 0.0f) {
-            recipe.items.Add(new RecipeItem(condition) { quality = requirement, destroyItem = false });
+            recipe.items.Add(new(condition) { quality = new(requirement, 1), destroyItem = false });
         }
 
         /// <summary>
@@ -170,8 +170,28 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                 result = new RecipeResult { id = "scrapcube", amount = 1 },
                 items = [
                     new RecipeItem(0.9f){ specificId = "scrapmetal"},
-                    new RecipeItem(0.0f){ quality = Qualities.Forge, destroyItem = false },
-                    new RecipeItem(0.0f){ quality = Qualities.Hammering, destroyItem = false },
+                    new RecipeItem(0.0f){ quality = new(Qualities.Forge, 1), destroyItem = false },
+                    new RecipeItem(0.0f){ quality = new(Qualities.Hammering, 1), destroyItem = false},
+                ]
+            });
+
+            // Add new recipes for making bowls.
+            RecipeRegistry.Register(new Recipe {
+                INT = 5,
+                category = Recipes.RecipeCategory.Utilities,
+                result = new RecipeResult { id = "soup", amount = 1, resultCondition = 0.0f },
+                items = [
+                    new(0.0f){specificId = "scrappanel"},
+                    new(0.0f){quality = new(Qualities.Hammering, 1), destroyItem = false},
+                ]
+            });
+            RecipeRegistry.Register(new Recipe {
+                INT = 4,
+                category = Recipes.RecipeCategory.Utilities,
+                result = new RecipeResult { id = "soup", amount = 1, resultCondition = 0.0f },
+                items = [
+                    new(0.9f){specificId = "rawclay"},
+                    new(0.0f){quality = new(Qualities.HeatSource, 5), destroyItem = false},
                 ]
             });
 

@@ -50,5 +50,9 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         /// Cutting quality ID matching the quality ID from the game.
         /// </summary>
         public const string Cutting = "cutting";
+        /// <summary>
+        /// Firestarter quality ID matching the quality ID from the game.
+        /// </summary>
+        public const string Firestarter = "firestarter";
     }
 }

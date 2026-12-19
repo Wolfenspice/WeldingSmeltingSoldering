@@ -17,6 +17,7 @@ using CUCoreLib.Data;
 using CUCoreLib.Helpers;
 using CUCoreLib.Registries;
 using UnityEngine;
+using Wolfenspice.WeldingSmeltingSoldering.Items.Components;
 
 namespace Wolfenspice.WeldingSmeltingSoldering.Items {
     /// <summary>
@@ -74,7 +75,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                     CustomData =
                     {
                         ["warmth"] = 0.1f,
-                        ["warmthRange"] = 4.0f,
+                        ["warmthRange"] = 30.0f,
                         ["frames"] = furnaceEffectFrames,
                         ["framesPerSecond"] = 12.0f
                     },

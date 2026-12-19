@@ -13,48 +13,46 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+using CUCoreLib.Networking;
 using CUCoreLib.Registries;
 using UnityEngine;
 
-namespace Wolfenspice.WeldingSmeltingSoldering.Items {
-    public class SpriteAnimatorComponent : MonoBehaviour {
+namespace Wolfenspice.WeldingSmeltingSoldering.Items.Components {
+    /// <summary>
+    /// A component that allows an item to provide warmth while the player is near it.
+    /// The item must have CustomData attributes "warmth" and "warmthRange" for this to take effect.
+    /// </summary>
+    public sealed class WarmthComponent : MonoBehaviour {
+        /// <summary>
+        /// The associated item to provide warmth.
+        /// </summary>
+        private Item? item;
+        /// <summary>
+        /// The warmth amount in degree increase per second.
+        /// </summary>
+        private float warmth;
+        /// <summary>
+        /// The squared range in units for which the warmth effect should be applied.
+        /// </summary>
+        private float warmthRange;
 
         /// <summary>
-        /// The furnace item for this component.
+        /// Indicates if the effect requires a battery.
         /// </summary>
-        private Item? item = null;
-
-        /// <summary>
-        /// Used to animate the sprite.
-        /// </summary>
-        private SpriteAnimator? effectAnimator;
-
-        /// <summary>
-        /// The sprite renderer for the item.
-        /// </summary>
-        private SpriteRenderer? renderer;
-
-        /// <summary>
-        /// Indicates if the effect requires a battery to play.
-        /// </summary>
-        private bool requiresBattery;
+        private bool requiresBattery = false;
 
         /// <summary>
         /// Indicates if the item uses a battery.
         /// </summary>
-        private bool itemUsesBattery;
+        private bool itemUsesBattery = false;
 
         /// <summary>
         /// Called when the object is instantiated.
         /// </summary>
         public void Awake() {
             item = GetComponent<Item>();
-            renderer = GetComponent<SpriteRenderer>();
-            effectAnimator = new(
-                ItemRegistry.GetCustomData<Sprite[]>(item, "frames", []),
-                ItemRegistry.GetCustomData(item, "framesPerSecond", 1.0f),
-                ItemRegistry.GetCustomData(item, "resetFrame", 0)
-            );
+            warmth = ItemRegistry.GetCustomData(item, "warmth", 0.0f);
+            warmthRange = ItemRegistry.GetCustomData(item, "warmthRange", 0.0f);
             requiresBattery = ItemRegistry.GetCustomData(item, "requiresBattery", false);
             if (requiresBattery) {
                 itemUsesBattery = item.UsesBattery();
@@ -62,22 +60,23 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         }
 
         /// <summary>
-        /// Main update loop.
+        /// Called as part of the main update loop while the object is active.
         /// </summary>
         public void Update() {
-            if (item == null || effectAnimator == null) {
+            if (item == null || warmth == 0.0f || warmthRange == 0.0f) {
                 return;
             }
+            // If this item is battery-powered, only provide warmth if it has a battery and charge.
             if (requiresBattery && itemUsesBattery && !item.HasChargedBattery()) {
-                Sprite resetframe = effectAnimator.Reset();
-                renderer?.sprite = resetframe;
                 return;
             }
-            Sprite? frame = effectAnimator?.GetFrame(Time.deltaTime);
-            if (frame != null) {
-                renderer?.sprite = frame;
+            if (MultiplayerApi.TryGetLocalBody(out var body)) {
+                // Apply warmth based on distance
+                float distance = (transform.position - body.transform.position).sqrMagnitude;
+                if (distance < warmthRange) {
+                    body.temperature += Mathf.Lerp(0.0f, warmth, (warmthRange - distance) / warmthRange) * Time.deltaTime;
+                }
             }
         }
-
     }
 }

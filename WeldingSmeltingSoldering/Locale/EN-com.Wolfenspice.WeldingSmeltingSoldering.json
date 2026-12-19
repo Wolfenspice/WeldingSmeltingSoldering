@@ -11,7 +11,17 @@
     "electricstove": "Electric Stove",
     "electricstovedsc": "A portable electric stove.",
     "electricwelder": "Electric Welder",
-    "electricwelderdsc": "A handheld electric welding tool."
+    "electricwelderdsc": "A handheld electric welding tool.",
+    "crucible": "Crucible",
+    "crucibledsc": "A small crucible for smelting. Repaired with thermite.",
+    "thermiteburning": "Ignited Thermite",
+    "thermiteburningdsc": "Ignited thermite powder. Don't stand too close.",
+    "thermitepowder": "Thermite",
+    "thermitepowderdsc": "A volatile mixture of various metals. Produces a high-energy exothermic reaction once ignited.",
+    "volatilethermiteburning": "Ignited Thermite",
+    "volatilethermiteburningdsc": "Highly volatile thermite powder. The heat is immense.",
+    "volatilethermitepowder": "Volatile Thermite",
+    "volatilethermitepowderdsc": "An especially volatile mixture of various metals. Produces a high-energy exothermic reaction once ignited."
   },
   "building": {},
   "moodle": {},
@@ -23,7 +33,10 @@
     "welderneeded": "Need a welding tool to repair this.",
     "welderbatterydead": "The welder's battery is dead.",
     "weldernobattery": "The welder needs a battery.",
-    "minigameinstructions": "Drag the patch over a damaged area, then weld it in place."
+    "minigameinstructions": "Drag the patch over a damaged area, then weld it in place.",
+    "nofirestarter": "Need a fire starter to ignite this.",
+    "thermitenotunderstand": "Huh?",
+    "warnblindness": "Ahh! My eyes!"
   },
   "log": {},
   "command": {},

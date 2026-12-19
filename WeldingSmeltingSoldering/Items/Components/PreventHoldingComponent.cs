@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace Wolfenspice.WeldingSmeltingSoldering.Items {
+namespace Wolfenspice.WeldingSmeltingSoldering.Items.Components {
     /// <summary>
     /// A custom behavior component to prevent an object from being held. Similar to the
     /// logic for the campfire object.

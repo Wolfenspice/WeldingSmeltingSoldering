@@ -86,6 +86,42 @@ An advanced portable smelting forge with a thermostat. Works as a portable heat 
 
 A handheld electric welding tool. Lightweight and convenient for crafting and prosthetic repair.
 
+### Thermite
+
+![Thermite](images/thermite.png "Thermite")
+
+A pyrotechnic mixture of various metals. Can be added to a crucible for use as a portable smelting source.
+
+Can also be ignited with a fire starter or lighter by using the thermite in the inventory. Once ignited, it will burn through material directly underneath it. Highly effective at punching through steel and heat-resistant alloy.
+
+Be careful not to stand too close while it is burning! Standing too close will inflict burns and eventually will inflict blindness.
+
+Blindness can be avoided by:
+
+- Standing away from the flame.
+- Looking away from the flame (i.e. safety squint!)
+- Wearing a blindfold.
+- Wearing protective eyewear from the Prosthetics mod if it is installed.
+- Having a prosthetic eye from the Prosthetics mod if it is installed.
+
+### Volatile Thermite
+
+![Volatile Thermite](images/volatilethermite_1.png "Volatile Thermite")
+
+![Volatile Thermite](images/volatilethermite_2.png "Volatile Thermite")
+
+An especially volatile thermite mixture. Has more uses than standard thermite and burns hotter and faster.
+
+### Crucible
+
+![Crucible](images/crucible.png "Crucible")
+
+A portable smelting crucible. Uses thermite as its fuel source.
+
+A crucible starts at 0% condition, making it unusable for smelting initially. To add fuel, use thermite to repair it.
+
+![Crucible Repair](images/cruciblerepair_2.png "Crucible Repair")
+
 ## Changes to Existing Items
 
 ### Soldering and Heat Source
@@ -133,6 +169,8 @@ Crafting the following items now requires a forge (clay furnace or portable furn
 
 Additionally, a new recipe allows creating scrap cubes using a forge instead of biochem fluid.
 
+![Scrap Cube Forge](images/scrapcube.png "Scrap Cube Forge")
+
 ### Welding
 
 Crafting the following items now requires a tool with welding capabilities (either the electric welder or the mini laser drill).
@@ -142,6 +180,16 @@ Crafting the following items now requires a tool with welding capabilities (eith
 - Steel Prosthesis
 - P.E.O Limb
 - Plasma Cutter
+
+### New Recipes
+
+Because bowls are required to craft the crucible, this mod adds several new recipes for them.
+
+The condition indicated is the amount of soup that the bowl comes with initially. Sorry, no soup for you.
+
+![Bowl](images/bowl_1.png "Bowl")
+
+![Bowl](images/bowl_2.png "Bowl")
 
 ## New Prosthetic Repair Minigames
 

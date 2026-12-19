@@ -58,7 +58,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                     qualities = [
                         new CraftingQuality(Qualities.Welding, 20f),
                     ],
-                    tags = "cangetwet",
+                    tags = "belttool",
                     value = 20,
                     untradeable = false,
                     Battery = new BatteryProperties {
@@ -66,7 +66,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                     },
                     slotRotation = 270.0f,
                     DropPool = DropPool.AllTraders | DropPool.Corpse | DropPool.ContainerCrate | DropPool.CapsuleContainer,
-                    WorldSpawnPerChunk = 0.02f,
+                    WorldSpawnPerChunk = 0.01f,
                 }
             );
 

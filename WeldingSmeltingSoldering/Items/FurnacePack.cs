@@ -17,6 +17,7 @@ using CUCoreLib.Data;
 using CUCoreLib.Helpers;
 using CUCoreLib.Registries;
 using UnityEngine;
+using Wolfenspice.WeldingSmeltingSoldering.Items.Components;
 
 namespace Wolfenspice.WeldingSmeltingSoldering.Items {
     /// <summary>
@@ -80,8 +81,8 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                     },
                     CustomData =
                     {
-                        ["warmth"] = 0.05f,
-                        ["warmthRange"] = 4.0f,
+                        ["warmth"] = 0.08f,
+                        ["warmthRange"] = 30.0f,
                         ["lightSize"] = 0.5f,
                         ["audioVolume"] = 0.2f,
                         ["frames"] = furnacePackFrames,
@@ -91,7 +92,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                         ["batterySpawnType"] = "mediumbattery",
                     },
                     DropPool = DropPool.AllTraders | DropPool.Corpse | DropPool.ContainerCrate,
-                    WorldSpawnPerChunk = 0.02f
+                    WorldSpawnPerChunk = 0.01f
                 }
                 .AddSpawnComponent<WarmthComponent>()
                 .AddSpawnComponent<FireComponent>()

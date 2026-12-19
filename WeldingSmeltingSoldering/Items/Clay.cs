@@ -16,12 +16,10 @@
 using CUCoreLib.Data;
 using CUCoreLib.Helpers;
 using CUCoreLib.Registries;
-using HarmonyLib;
-using UnityEngine;
 
 namespace Wolfenspice.WeldingSmeltingSoldering.Items {
     /// <summary>
-    /// Provides registration and world-generation behavior for raw clay items.
+    /// Defines the raw clay item.
     /// </summary>
     public static class Clay {
         /// <summary>
@@ -42,19 +40,20 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         /// <summary>
         /// Drop chance when breaking a clay block.
         /// </summary>
-        private const float DropChance = 0.15f;
+        public const float DropChance = 0.15f;
 
         /// <summary>
         /// The ID of the clay block type from the base game.
         /// </summary>
-        private const int ClayBlockId = 15;
+        public const int BlockId = 15;
 
         /// <summary>
         /// Registers new items with the <see cref="ItemRegistry"/>.
         /// </summary>
         public static void Register() {
             ItemRegistry.Register(StringID, new CustomItemInfo {
-                category = "trash",
+                category = "custom",
+                tags = "material",
                 fullName = Name,
                 description = Description,
                 weight = 0.2f,
@@ -64,48 +63,5 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                 Icon = AssetLoader.LoadEmbeddedSprite("clay.png"),
             });
         }
-
-#pragma warning disable IDE0060 //Function signatures must include parameters for patching even if they are unused
-        /// <summary>
-        /// Patches <see cref="WorldGeneration.DamageBlock"/> to enable obtaining raw clay from destroying clay blocks.
-        /// </summary>
-        [HarmonyPatch(typeof(WorldGeneration), nameof(WorldGeneration.DamageBlock), typeof(Vector2Int), typeof(float), typeof(bool), typeof(bool), typeof(bool))]
-        public static class ClayDrop {
-
-            /// <summary>
-            /// Patches <see cref="WorldGeneration.DamageBlock"/>.
-            /// </summary>
-            /// <param name="__instance">The original <see cref="WorldGeneration"/> instance.</param>
-            /// <param name="pos">The position of the damaged block.</param>
-            /// <param name="dmg">The damage amount done to the block.</param>
-            /// <param name="hitSound">True to play a hit sound, false otherwise.</param>
-            /// <param name="bonusMetal">True if a bonus to damage should be applied if this block is metal, false otherwise.</param>
-            /// <param name="ignoreLoot">True if loot drops should be disabled, false otherwise.</param>
-            [HarmonyPrefix]
-            private static void Prefix(WorldGeneration __instance, Vector2Int pos, float dmg, bool hitSound, bool bonusMetal, bool ignoreLoot) {
-                if (__instance == null) return;
-                ushort blockID = __instance.GetBlock(pos);
-                if (blockID == ClayBlockId) {
-                    BlockInfo? blockInfo = __instance.GetBlockInfo(blockID);
-                    if (blockInfo == null) {
-                        return;
-                    }
-                    // The block damage will be null if no damage has yet been done to this block.
-                    BlockDamage? blockDamage = __instance.GetBlockDamage(pos);
-                    float currentDamage = blockDamage != null ? blockDamage.damage : 0.0f;
-                    // If this hit is about to destroy the block, potentially spawn raw clay from the block.
-                    // Note that this generally can't be implemented with a Postfix because the block GameObject will
-                    // already be destroyed. There is a potential for peculiar behavior here.
-                    // Only drop clay from blocks that are likely within view.
-                    var blockPos = __instance.BlockToWorldPos(pos);
-                    if (currentDamage + dmg >= blockInfo.health && Random.value <= DropChance && MultiplayerUtilities.IsAnyPlayerWithin(blockPos, 50.0f)) {
-                        var createResult = Utils.Create("rawclay", __instance.BlockToWorldPos(pos), Random.value * 360.0f);
-                        Logger.LogInfo($"Spawned clay at {__instance.BlockToWorldPos(pos)}.");
-                        createResult?.gameObject.GetComponent<Item>().condition = Random.Range(0.1f, 0.5f);
-                    }
-                }
-            }
-        }
-#pragma warning restore
     }
 }

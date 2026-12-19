@@ -11,7 +11,17 @@
       "electricstove": "电灶",
       "electricstovedsc": "便携式电炉。",
       "electricwelder": "电焊工",
-      "electricwelderdsc": "手持式焊接工具。"
+      "electricwelderdsc": "手持式焊接工具。",
+      "crucible": "坩",
+      "crucibledsc": "一种用于冶金的小型坩埚。可以用铝热剂修复。",
+      "thermiteburning": "活性铝热剂",
+      "thermiteburningdsc": "活性铝热剂粉末。别站得太近。",
+      "thermitepowder": "铝热剂粉末",
+      "thermitepowderdsc": "一种由多种金属组成的易挥发混合物。点燃后会产生高能放热反应。",
+      "volatilethermiteburning": "活性铝热剂",
+      "volatilethermiteburningdsc": "某种极易反应的铝热剂粉末。其产生的热量极其巨大。",
+      "volatilethermitepowder": "挥发性铝热剂",
+      "volatilethermitepowderdsc": "一种极易挥发的多种金属混合物。点燃后会产生高能放热反应。"
     },
     "building": {},
     "moodle": {},
@@ -23,7 +33,10 @@
       "welderneeded": "没有焊机我焊不了。",
       "welderbatterydead": "焊机的电池没电了。",
       "weldernobattery": "焊机需要电池。",
-      "minigameinstructions": "将补丁拖到受损区域，然后将其焊接固定。"
+      "minigameinstructions": "将补丁拖到受损区域，然后将其焊接固定。",
+      "nofirestarter": "我需要点东西来引燃它。",
+      "thermitenotunderstand": "嗯？",
+      "warnblindness": "啊！我的眼睛！"
     },
     "log": {},
     "command": {},

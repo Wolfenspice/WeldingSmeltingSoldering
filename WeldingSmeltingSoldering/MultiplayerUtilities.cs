@@ -16,7 +16,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering {
         /// <param name="clientIds">The client IDs if the list could be read.</param>
         /// <returns>True if the IDs were read successfully; otherwise, false.</returns>
         public static bool TryGetConnectedClientIds(out IReadOnlyList<ushort> clientIds) {
-            clientIds = Array.Empty<ushort>();
+            clientIds = [];
 
             var serverMainType = MultiplayerApi.ResolveKrokMpType("ServerMain");
             if (serverMainType == null) {
@@ -49,7 +49,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering {
                         return false;
                 }
 
-                if (!(value is IEnumerable knetids)) {
+                if (value is not IEnumerable knetids) {
                     Logger.LogWarning("ServerMain.AllClientIds did not contain an enumerable client ID list.");
                     return false;
                 }

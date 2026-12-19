@@ -59,14 +59,13 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                     qualities = [
                         new(Qualities.HeatSource, 30f)
                     ],
-                    tags = "cangetwet",
                     value = 20,
                     Battery = new BatteryProperties {
                         Preset = BatteryItem.BatteryPreset.Small
                     },
                     slotRotation = 270.0f,
                     DropPool = DropPool.AllTraders | DropPool.Corpse | DropPool.ContainerCrate | DropPool.CapsuleContainer,
-                    WorldSpawnPerChunk = 0.02f
+                    WorldSpawnPerChunk = 0.01f
                 }
             );
 

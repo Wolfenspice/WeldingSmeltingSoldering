@@ -45,12 +45,15 @@ namespace Wolfenspice.WeldingSmeltingSoldering {
             try {
                 AssetLoader.CacheAudioClip(ProstheticRepairConstants.WeldingLoopClipCache, AssetLoader.LoadEmbeddedAudio("welding.mp3"));
                 AssetLoader.CacheAudioClip(ProstheticRepairConstants.WeldCompleteClipCache, AssetLoader.LoadEmbeddedAudio("metalting.mp3"));
+                AssetLoader.CacheAudioClip(Thermite.ThermiteBurningClipCache, AssetLoader.LoadEmbeddedAudio("thermite.mp3"));
                 Clay.Register();
                 Furnace.Register();
                 SolderingIron.Register();
                 FurnacePack.Register();
                 ElectricStove.Register();
                 ElectricWelder.Register();
+                Crucible.Register();
+                Thermite.Register();
                 ItemEdits.Register();
 
                 harmony.PatchAll();

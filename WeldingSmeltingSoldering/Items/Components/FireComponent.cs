@@ -13,11 +13,16 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+using BepInEx;
+using CUCoreLib.Helpers;
 using CUCoreLib.Registries;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-namespace Wolfenspice.WeldingSmeltingSoldering.Items {
+namespace Wolfenspice.WeldingSmeltingSoldering.Items.Components {
+    /// <summary>
+    /// Defines the fire component for items.
+    /// </summary>
     internal class FireComponent : MonoBehaviour {
         /// <summary>
         /// The furnace item for this component.
@@ -32,7 +37,12 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
         /// <summary>
         /// The light component.
         /// </summary>
-        private Light2D? light;
+        public Light2D? light;
+
+        /// <summary>
+        /// Maximum intensity of the light.
+        /// </summary>
+        public float maxLightIntensity = 1.0f;
 
         /// <summary>
         /// The audio source component.
@@ -67,6 +77,14 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                     float lightSize = ItemRegistry.GetCustomData(item, "lightSize", 1.0f);
                     light.pointLightInnerRadius *= lightSize;
                     light.pointLightOuterRadius *= lightSize;
+                    maxLightIntensity = ItemRegistry.GetCustomData(item, "lightIntensity", 1.0f);
+                    light.intensity = 0.0f;
+                    light.color = new(
+                        ItemRegistry.GetCustomData(item, "lightR", light.color.r),
+                        ItemRegistry.GetCustomData(item, "lightG", light.color.g),
+                        ItemRegistry.GetCustomData(item, "lightB", light.color.b),
+                        ItemRegistry.GetCustomData(item, "lightA", light.color.a)
+                    );
                 }
             }
             else {
@@ -90,6 +108,10 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                     campfireLoop.mute = false;
                     campfireLoop.playOnAwake = false;
                     campfireLoop.volume *= ItemRegistry.GetCustomData(item, "audioVolume", 1.0f);
+                    var customClip = ItemRegistry.GetCustomData(item, "audioclip", "");
+                    if (!customClip.IsNullOrWhiteSpace()) {
+                        campfireLoop.clip = AssetLoader.GetCachedAudioClip(customClip);
+                    }
                 }
             }
             else {
@@ -117,7 +139,7 @@ namespace Wolfenspice.WeldingSmeltingSoldering.Items {
                 campfireLoop.enabled = true;
                 campfireLoop.Play();
             }
-            light.intensity = 1f + Mathf.PerlinNoise1D(Time.time * 5f);
+            light.intensity = 1f + Mathf.PerlinNoise1D(Time.time * 5f) * maxLightIntensity;
         }
     }
 }
